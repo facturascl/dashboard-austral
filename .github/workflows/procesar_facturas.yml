@@ -1,0 +1,76 @@
+name: Procesar Facturas Austral
+
+on:
+  workflow_dispatch:  # Ejecucion manual
+  schedule:
+    - cron: '0 1 * * *'  # 20:00 Colombia (UTC-5) = 01:00 UTC del dia siguiente
+
+permissions:
+  contents: write
+
+jobs:
+  procesar-facturas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Configurar credenciales Gmail desde Secrets
+        run: |
+          echo "${{ secrets.GMAIL_TOKEN }}" | base64 -d > token.json
+          echo "${{ secrets.GMAIL_CONFIG }}" | base64 -d > credentials.json
+
+      - name: Ejecutar Austral.py
+        run: python scripts/Austral.py
+
+      - name: Commit y push de cambios
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/facturas.db outputs/ processed_messages.json last_processed.txt
+          git diff --staged --quiet || git commit -m "Actualizacion automatica facturas Austral"
+          git push
+
+      - name: Limpiar credenciales temporales
+        if: always()
+        run: rm -f token.json credentials.json
+
+      - name: Enviar email de exito
+        if: success()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.SMTP_EMAIL }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "✅ Dashboard Austral actualizado correctamente"
+          to: ${{ secrets.NOTIFICATION_EMAIL }}
+          from: ${{ secrets.SMTP_EMAIL }}
+          body: |
+            El procesamiento automatico de remisiones de Austral Lens finalizo con exito.
+            Revisa el resumen en GitHub Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: Enviar email de error
+        if: failure()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.SMTP_EMAIL }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "❌ Error al procesar facturas Austral"
+          to: ${{ secrets.NOTIFICATION_EMAIL }}
+          from: ${{ secrets.SMTP_EMAIL }}
+          body: |
+            Ocurrio un error durante el procesamiento automatico de remisiones de Austral Lens.
+            Revisa los logs aqui: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
