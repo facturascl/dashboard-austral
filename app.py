@@ -69,11 +69,19 @@ st.sidebar.title("🔧 Filtros")
 try:
     anos_query = """
         SELECT DISTINCT CAST(STRFTIME('%Y', fechaemision) AS INTEGER) as ano
-        FROM facturas WHERE fechaemision IS NOT NULL
+        FROM facturas
+        WHERE fechaemision IS NOT NULL AND TRIM(fechaemision) != ''
         ORDER BY ano DESC
     """
     anos_df = pd.read_sql_query(anos_query, conn)
-    anos_disponibles = sorted(anos_df['ano'].tolist(), reverse=True) if not anos_df.empty else [2026]
+    # Eliminar cualquier NaN que SQLite devuelva si una fecha no tiene formato YYYY-MM-DD
+    anos_disponibles = sorted(
+        anos_df['ano'].dropna().astype(int).unique().tolist(),
+        reverse=True
+    ) if not anos_df.empty else [2026]
+
+    if not anos_disponibles:
+        anos_disponibles = [2026]
 
     ano_actual = st.sidebar.selectbox("📅 Año Actual", anos_disponibles, index=0, key="ano_actual")
 
