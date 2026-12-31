@@ -707,3 +707,7 @@
 {"numerofactura": "PRLT34651", "formato": "PRLT", "fechaemision": "2026-12-28", "subtotal": 83400.0, "iva": 0.0, "total": 83400.0, "saldo": 83400.0, "cantidad_lineas": 2, "archivo_origen": "remision_17_2_34651_44781.pdf"}
 {"numerofactura": "PRD58740", "formato": "PRD", "fechaemision": "2026-12-29", "subtotal": 16800.0, "iva": 0.0, "total": 16800.0, "saldo": 16800.0, "cantidad_lineas": 2, "archivo_origen": "remision_17_1_58740_80021.pdf"}
 {"numerofactura": "PRD58711", "formato": "PRD", "fechaemision": "2026-12-29", "subtotal": 78200.0, "iva": 0.0, "total": 78200.0, "saldo": 78200.0, "cantidad_lineas": 2, "archivo_origen": "remision_17_1_58711_79982.pdf"}
+{"numerofactura": "PRD58770", "formato": "PRD", "fechaemision": "2026-12-30", "subtotal": 30800.0, "iva": 0.0, "total": 30800.0, "saldo": 30800.0, "cantidad_lineas": 2, "archivo_origen": "remision_17_1_58770_80156.pdf"}
+{"numerofactura": "PRD58771", "formato": "PRD", "fechaemision": "2026-12-30", "subtotal": 16800.0, "iva": 0.0, "total": 16800.0, "saldo": 16800.0, "cantidad_lineas": 1, "archivo_origen": "remision_17_1_58771_80158.pdf"}
+{"numerofactura": "PRD58768", "formato": "PRD", "fechaemision": "2026-12-30", "subtotal": 30800.0, "iva": 0.0, "total": 30800.0, "saldo": 30800.0, "cantidad_lineas": 2, "archivo_origen": "remision_17_1_58768_80153.pdf"}
+{"numerofactura": "PRD58769", "formato": "PRD", "fechaemision": "2026-12-30", "subtotal": 40600.0, "iva": 0.0, "total": 40600.0, "saldo": 40600.0, "cantidad_lineas": 2, "archivo_origen": "remision_17_1_58769_80154.pdf"}
